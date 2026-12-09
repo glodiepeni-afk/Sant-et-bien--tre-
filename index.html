@@ -4490,6 +4490,130 @@ try { applyTheme(localStorage.getItem('sante_theme') || 'noir', false); } catch(
   }
 })();
 </script>
-
+</script>
+</body>
 </body>
 </html>
+<script>
+/* ===== EXTENSION SPORT SANTÉ BIEN-ÊTRE ===== */
+(function () {
+  if (window.santeSportExtension) return;
+  window.santeSportExtension = true;
+
+  const nouveauxExercices = [
+    {id:'deadbug_facile',nom:'Dead bug débutant',cat:'Abdos',txt:'Allongez-vous sur le dos, genoux pliés. Tendez lentement un bras et la jambe opposée, puis changez de côté.'},
+    {id:'gainage_genoux',nom:'Gainage sur les genoux',cat:'Abdos',txt:'Posez les avant-bras et les genoux au sol. Alignez le dos et respirez régulièrement.'},
+    {id:'crunch_doux',nom:'Relevé de buste doux',cat:'Abdos',txt:'Allongé sur le dos, genoux pliés. Décollez légèrement les épaules sans tirer sur la nuque.'},
+    {id:'assis_debout',nom:'Assis-debout sur chaise',cat:'Jambes',txt:'Depuis une chaise stable, levez-vous en poussant sur vos pieds, puis rasseyez-vous lentement.'},
+    {id:'pont_doux',nom:'Pont fessier doux',cat:'Jambes',txt:'Allongé sur le dos, genoux pliés, soulevez doucement le bassin puis redescendez.'},
+    {id:'mollets_appui',nom:'Montées sur la pointe des pieds',cat:'Jambes',txt:'Tenez le dossier d’une chaise stable. Montez lentement sur les pointes des pieds, puis redescendez.'},
+    {id:'pompes_mur_plus',nom:'Pompes au mur',cat:'Haut du corps',txt:'Placez les mains contre un mur à hauteur de poitrine. Pliez les coudes puis repoussez doucement.'},
+    {id:'marche_douce_plus',nom:'Marche douce sur place',cat:'Cardio doux',txt:'Marchez sur place à votre rythme, sans sauter. Gardez une respiration confortable.'},
+    {id:'pas_lateraux',nom:'Pas latéraux',cat:'Cardio doux',txt:'Faites un pas sur le côté puis ramenez l’autre pied. Alternez lentement.'},
+    {id:'mobilite_epaules',nom:'Mobilité des épaules',cat:'Récupération',txt:'Debout ou assis, faites de petits cercles avec les épaules vers l’arrière, sans forcer.'},
+    {id:'chat_vache',nom:'Mobilité du dos',cat:'Dos et équilibre',txt:'À quatre pattes, arrondissez doucement le dos puis revenez à une position neutre.'}
+  ];
+
+  nouveauxExercices.forEach(function(e) {
+    if (!EX.some(function(x){ return x.id === e.id; })) {
+      e.img = EX_FALLBACKS[e.cat] || EX_FALLBACKS['Cardio'];
+      EX.push(e);
+      EX_BY[e.id] = e;
+    }
+  });
+
+  Object.assign(PLANS, {
+    'Routine douce débutant': {
+      type:'circuit', desc:'Séance douce · 2 tours · sans saut',
+      rounds:2, work:25, rest:35,
+      items:['assis_debout','pompes_mur_plus','marche_douce_plus','mobilite_epaules','pont_doux','chat_vache']
+    },
+    'Abdos débutant': {
+      type:'circuit', desc:'Renforcement abdominal · 2 tours',
+      rounds:2, work:20, rest:40,
+      items:['deadbug_facile','gainage_genoux','crunch_doux','bird']
+    },
+    'Jambes débutant': {
+      type:'circuit', desc:'Jambes et fessiers · 2 tours',
+      rounds:2, work:25, rest:40,
+      items:['assis_debout','pont_doux','mollets_appui','pas_lateraux']
+    },
+    'Cardio doux personnalisé': {
+      type:'circuit', desc:'Cardio sans saut · 2 tours',
+      rounds:2, work:30, rest:30,
+      items:['marche_douce_plus','pas_lateraux','mobilite_epaules','assis_debout']
+    },
+    'Mobilité et récupération': {
+      type:'circuit', desc:'Mouvements doux · 1 tour',
+      rounds:1, work:35, rest:20,
+      items:['mobilite_epaules','chat_vache','marche_douce_plus']
+    }
+  });
+
+  function ajouterRecommandation() {
+    const zone = document.getElementById('listPlans');
+    if (!zone) return;
+
+    const ancien = document.getElementById('planConseilProfil');
+    if (ancien) ancien.remove();
+
+    const reponses = typeof quizAnswers === 'function' ? (quizAnswers() || {}) : {};
+    const infos = typeof readJ === 'function'
+      ? readJ(ukey('sante_med'), {cond:[]})
+      : {cond:[]};
+
+    const conditions = infos && Array.isArray(infos.cond) ? infos.cond : [];
+    const forme = reponses.forme || '';
+    const objectif = reponses.objectif || '';
+
+    let plan = 'Routine douce débutant';
+    let raison = 'Une séance progressive pour reprendre une activité à votre rythme.';
+
+    if (conditions.length || forme === 'Douleurs fréquentes' || forme === 'Fatigué(e)') {
+      plan = 'Mobilité et récupération';
+      raison = 'Votre profil indique qu’il vaut mieux privilégier des mouvements doux. Demandez conseil à un professionnel de santé avant de commencer ou d’intensifier un programme.';
+    } else if (objectif === 'Prendre du muscle') {
+      plan = 'Haut du corps';
+      raison = 'Votre objectif est le renforcement musculaire. Commencez progressivement et respectez les temps de repos.';
+    } else if (objectif === 'Perdre du poids') {
+      plan = 'Cardio doux personnalisé';
+      raison = 'Une séance sans saut pour bouger progressivement et régulièrement.';
+    } else if (objectif === 'Mieux dormir') {
+      plan = 'Mobilité et récupération';
+      raison = 'Des mouvements doux pour terminer la journée calmement.';
+    } else if (reponses.activite === '3 à 4' || reponses.activite === '5 ou plus') {
+      plan = 'Corps complet débutant';
+      raison = 'Une séance générale pour entretenir votre activité physique.';
+    }
+
+    const carte = document.createElement('div');
+    carte.id = 'planConseilProfil';
+    carte.className = 'card';
+    carte.style.cssText = 'margin:12px 0;padding:16px;border:1px solid var(--border,#ddd);border-radius:16px;';
+    carte.innerHTML =
+      '<div style="font-size:13px;font-weight:700;color:var(--primary,#287a58);margin-bottom:6px">✨ CONSEIL PERSONNALISÉ</div>' +
+      '<h3 style="margin:4px 0 8px">Séance recommandée : ' + plan + '</h3>' +
+      '<p style="margin:0 0 12px">' + raison + '</p>' +
+      '<button type="button" id="btnPlanProfil" style="width:100%">Voir ma séance</button>';
+
+    zone.insertBefore(carte, zone.firstChild);
+    document.getElementById('btnPlanProfil').onclick = function() {
+      showLesson(plan);
+    };
+  }
+
+  const ancienneFonctionSport = renderSport;
+  renderSport = function() {
+    ancienneFonctionSport();
+    ajouterRecommandation();
+  };
+
+  const ancienneSauvegardeQuiz = saveQuiz;
+  saveQuiz = function() {
+    ancienneSauvegardeQuiz();
+    ajouterRecommandation();
+  };
+
+  console.log('Extension sport Santé Bien-Être activée.');
+})();
+</script>
