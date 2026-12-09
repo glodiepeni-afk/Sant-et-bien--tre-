@@ -1,0 +1,44 @@
+SANTÉ BIEN-ÊTRE — VERSION DE TEST
+
+Fichiers :
+- index.html : application principale
+- Assistant IA : compréhension améliorée des formulations naturelles, synonymes, expressions courantes et petites fautes de frappe ; base de connaissances locale enrichie (diabète, hypertension, cholestérol, fièvre/paludisme, diarrhée et réhydratation, grossesse, médicaments, allergies, AVC, santé mentale, chaleur, enfants, vaccination, hygiène, nutrition et prévention).
+- manifest.webmanifest : configuration d'installation Android (PWA)
+- sw.js : cache de l'application pour l'ouverture hors ligne
+- icon-192.png et icon-512.png : icônes Android
+
+ASSISTANT IA — NOUVEAUTÉS
+- Reconnaît plusieurs façons de poser une même question (ex. sommeil, fatigue, poids, hydratation, sport).
+- Tolère certaines petites fautes de frappe et propose des sujets pour préciser une demande mal comprise.
+- Les réponses locales restent disponibles sans connexion ; les recherches en ligne dépendent de la connexion et du réglage de confidentialité.
+
+TEST RAPIDE
+1. Décompressez le ZIP dans un même dossier.
+2. Ouvrez index.html dans un navigateur pour vérifier les écrans et les fonctions locales.
+3. Pour installer l'application comme une vraie application Android et activer le mode hors ligne, hébergez TOUS les fichiers sur un site HTTPS.
+4. Ouvrez l'adresse HTTPS dans Chrome Android, puis choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».
+
+À SAVOIR
+- Les données et les sauvegardes restent sur l'appareil. Utilisez Profil > Sauvegarde et protection des données pour exporter un fichier JSON.
+- Les consignes vocales automatiques peuvent être activées/désactivées avec le bouton 🔊 au-dessus de la barre de navigation ou dans Profil.
+- La géolocalisation et certaines fonctions Android nécessitent HTTPS et les autorisations du téléphone.
+- La carte dépend de la bibliothèque Leaflet et des tuiles cartographiques en ligne ; elle peut ne pas s'afficher hors connexion.
+- L’assistant fournit des informations générales, pas un diagnostic ni une prescription. Pour les urgences, il recommande de contacter les secours locaux ou de rejoindre le service de santé le plus proche ; aucun numéro d’urgence étranger n’est supposé valable au Congo.
+- Les fiches de santé sont une base informative prudente et ne remplacent pas les recommandations d’un professionnel de santé local.
+- Cette version a passé une vérification syntaxique des scripts JavaScript et une vérification de structure HTML. Un test complet sur un téléphone Android réel reste à effectuer.
+
+NOUVELLES OPTIONS DE RECHERCHE ET D'AIDE
+- Si l'assistant ne trouve pas une réponse, il propose des liens de recherche Google, Bing et DuckDuckGo, ainsi que des raccourcis vers ChatGPT, Claude et Gemini.
+- Google/Bing/DuckDuckGo ouvrent une recherche préremplie. ChatGPT/Claude/Gemini ouvrent leurs sites officiels : l'utilisateur doit y coller sa question.
+- Important : ces raccourcis ne sont PAS des connexions API intégrées. Pour obtenir des réponses générées directement dans le chat par OpenAI, Anthropic ou Google, il faudra un serveur sécurisé et des clés API protégées (jamais dans le code HTML public).
+- L'assistant donne aussi un guide de navigation : Accueil, Séance, Historique, Sport et Profil. L'utilisateur peut demander comment utiliser une fonction et obtenir une explication étape par étape.
+- Avant d'ouvrir un service externe, évitez d'y copier des données personnelles ou des informations médicales identifiantes.
+
+
+ASSISTANT AVEC RECHERCHE WEB AUTOMATIQUE (NOUVEAU)
+- Le ZIP contient maintenant server.mjs, package.json, .env.example et INSTALLATION-ASSISTANT-WEB.txt.
+- Les questions générales sont envoyées au serveur, qui lance une recherche Web OpenAI puis renvoie une réponse rédigée et des liens de sources dans la conversation.
+- L'assistant ne se contente plus d'ouvrir Google ou un autre site : il répond dans le chat après la recherche.
+- Activation obligatoire : héberger l'application avec Node.js 20+, créer le secret OPENAI_API_KEY côté serveur et démarrer avec npm start. L'abonnement ChatGPT et la clé API OpenAI sont deux services distincts.
+- Tant que le serveur n'est pas déployé et que la clé API n'est pas configurée, les recherches Web intégrées ne fonctionneront pas. L'application locale et sa base de connaissances restent disponibles.
+- Ne jamais inscrire la clé API dans index.html, ni l'envoyer dans un message ou dans une version publique du ZIP.

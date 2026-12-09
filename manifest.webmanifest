@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Santé Bien-être",
+  "short_name": "Santé Bien-être",
+  "description": "Suivi d’activité, séances guidées et conseils bien-être.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f0ff",
+  "theme_color": "#4a2fbf",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
